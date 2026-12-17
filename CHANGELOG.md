@@ -1,6 +1,10 @@
 
 # Changelog
 
+## Version 0.08 (01.01.2027)
+
+* added grammar spots
+
 ## Version 0.70 (01.07.2026)
 
 * added free dialogs

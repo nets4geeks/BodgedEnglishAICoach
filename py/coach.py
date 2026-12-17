@@ -6,6 +6,7 @@ import sys
 import utl
 import llm
 import c
+import g
 import d
 import q
 import t
@@ -17,7 +18,7 @@ import ver
 def M(config):
     t.show(config)
     while True:
-        i = input("[s]ay/[p]rint [a]udio/e[x]plain/[T|t]ranslate/[l]lm [c]ram/[q]uestions/[d]ialog/[w]ords [e]xit\n$ ")
+        i = input("[s]ay/[p]rint [a]udio/e[x]plain/[T|t]ranslate/[l]lm [c]ram/[q]uestions/[d]ialog/[w]ords/[g]rammar [e]xit\n$ ")
 
         if (i == 'say') or (i == 's'):
             t.say(config)
@@ -27,6 +28,9 @@ def M(config):
 
         if (i == 'questions') or (i == 'q'):
             Q(config)
+
+        if (i == 'grammar') or (i == 'g'):
+            G(config)
 
 
         if (i == 'cram') or (i == 'c'):
@@ -74,6 +78,36 @@ def M(config):
         if (i == 'dialog') or (i == 'd'):
             D(config)
 
+def G(config):
+    topics = g.printTopics(config)
+
+    i = int(input("enter lesson's number: "))
+
+    conf.log("| coach | "+topics[i], config)
+
+    g.prepare(topics[i],config)
+    g.questions(config)
+
+
+    while True:
+        i = input("[s]pot/[q]uestions/[k]eys [m]enu/[e]xit\n$ ")
+
+        if (i == 'menu') or (i == 'm'):
+            M(config)
+
+        if (i == 'exit') or (i == 'e'):
+            exit(0)
+
+        if (i == 'questions') or (i == 'q'):
+            g.questions(config)
+
+        if (i == 'keys') or (i == 'k'):
+            g.keys(config)
+
+        if (i == 'spot') or (i == 's'):
+            g.spot(config)
+
+
 
 def D(config):
 
@@ -119,7 +153,7 @@ def D(config):
             k = input("type your replica: ")
             d.nxt(config,k)
             d.show(config)
-            
+
 
 
 def C(config):

@@ -13,6 +13,7 @@ import q
 import w
 import c
 
+
 def log(msg,config):
     if (config['log']):
         with open(config['logFile'], "a") as file:
@@ -34,6 +35,7 @@ def get(path,info=False):
     with open(path, 'r') as file:
        config = yaml.safe_load(file)
     config['rez'] = config['data']+"/rez"
+    config['grammar'] = config['data']+"/grammar"
     config['logFile'] = config['data']+"/study.log"
 
     return config

@@ -1,6 +1,7 @@
 
 url: http://127.0.0.1:11434/api/generate
-model: gemma3
+#model: gemma3
+model: gemma4:e4b
 key: "None"
 temperature: 0.8
 
@@ -21,6 +22,7 @@ translateLanguage: "Russian"
 clarifyTemplate: "clarify.j2"
 queryTemplate: "query.j2"
 wordTemplate: "word.j2"
+grammarTemplate: "grammar.j2"
 
 ttsEngine: "google"
 ttsCache: "data/cache"

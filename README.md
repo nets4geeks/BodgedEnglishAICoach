@@ -64,6 +64,8 @@ Cram (c) means going through pieces of text ("crams") one by one in order to lea
 Dialogs (d) represent free communication with AI about given topic. Use (r) to reply LLM.
 Translation (t), explanation (x), and quiering (l) available as well.
 
+Context gramar spots (g) starts learning of strict language rules.
+
 Enjoy.
 
 

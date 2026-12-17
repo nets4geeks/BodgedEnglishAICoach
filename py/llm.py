@@ -16,7 +16,6 @@ def ask(templateName, config):
     with open(path, 'r') as f:
         prompt = Template(f.read()).render(config)
 
-
     payload = {
        "model":  config['model'],
        "prompt": prompt,
@@ -37,10 +36,6 @@ def ask(templateName, config):
        
     response = requests.post(config['url'], headers=headers, json=payload)
 
-
-
-#    print (response.json()['response'])
-
     pattern = r"```yaml\n(.*?)```"
     match = re.search(pattern, response.json()['response'], re.DOTALL)
 
@@ -58,7 +53,6 @@ def ask2(templateName, config):
     logging.info("creating prompt from "+path)
     with open(path, 'r') as f:
         prompt = Template(f.read()).render(config)
-
 
     payload = {
        "model":  config['model'],
@@ -116,14 +110,14 @@ def chat(config, msg):
     logging.info("asking "+config['model']+" via "+config['chat'])
 
     print("asking llm, please wait...")
-#    print(payload)
+
 
     headers = {}
     if config['key'] != None:
        headers['X-API-Key'] = config['key']
 
     response = requests.post(config['chat'], headers=headers, json=payload)    
-    print(response)
+
     assistant_message = response.json()['message']
     config['context'].append(assistant_message)
 
